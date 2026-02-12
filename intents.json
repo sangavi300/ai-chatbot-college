@@ -1,0 +1,224 @@
+{
+  "intents": [
+
+    {
+      "tag": "greeting",
+      "patterns": [
+        "hi", "hello", "hey", "good morning", "good evening",
+        "vanakkam", "halo", "hai", "hii"
+      ],
+      "responses": [
+        "Hello! How can I help you today?",
+        "Vanakkam! Ungalukku enna help venum?"
+      ]
+    },
+
+    {
+      "tag": "courses",
+      "patterns": [
+        "what courses are available",
+        "courses offered",
+        "available departments",
+        "engineering courses list",
+        "enna courses irukku",
+        "college la enna courses irukku",
+        "departments sollunga",
+        "UG PG courses",
+        "degree courses irukka",
+        "course list kudunga",
+        "enna department irukku"
+      ],
+      "responses": [
+        "We offer CSE, AI & ML, ECE, EEE, Mechanical, Civil and more.",
+        "Namma college la CSE, AI & ML, ECE, EEE, Mechanical, Civil maari pala courses irukku."
+      ]
+    },
+
+    {
+      "tag": "fees",
+      "patterns": [
+        "fees structure",
+        "fee structure",
+        "college fees",
+        "how much is the fee",
+        "total fees evlo",
+        "semester fees enna",
+        "fees details sollunga",
+        "hostel fees separate ah",
+        "course fees evlo",
+        "fees amount",
+        "fees evlo varum"
+      ],
+      "responses": [
+        "The average annual fee is around ₹85,000 depending on the course.",
+        "Course ah poruththu fees maarum, average aa ₹85,000 per year irukkum."
+      ]
+    },
+
+    {
+      "tag": "admission",
+      "patterns": [
+        "admission open",
+        "when admission starts",
+        "apply for college",
+        "admission eppo start aagum",
+        "college admission details",
+        "admission process sollunga",
+        "seat eppo fill aagum"
+      ],
+      "responses": [
+        "Admissions usually open from May to July. You can apply online through the college website.",
+        "Admissions usually May la start aagum. College website la online apply pannalam."
+      ]
+    },
+
+    {
+      "tag": "application_process",
+      "patterns": [
+        "how to apply",
+        "application process",
+        "apply online",
+        "steps to apply",
+        "apply panna eppadi",
+        "college ku apply panna enna seiyanum",
+        "application form enga kedaikum"
+      ],
+      "responses": [
+        "You can apply online through the college official website by filling the application form.",
+        "College official website la form fill pannitu online la apply pannalam."
+      ]
+    },
+
+    {
+      "tag": "hostel",
+      "patterns": [
+        "hostel facility",
+        "is hostel available",
+        "stay in hostel",
+        "hostel irukka",
+        "boys hostel girls hostel",
+        "hostel fees evlo",
+        "college hostel details"
+      ],
+      "responses": [
+        "Yes, separate hostel facilities are available for boys and girls.",
+        "Boys um girls kum separate hostel facility irukku."
+      ]
+    },
+
+    {
+      "tag": "facilities",
+      "patterns": [
+        "college facilities",
+        "what facilities available",
+        "lab facility",
+        "library available",
+        "sports facility",
+        "enna facilities irukku",
+        "lab irukka",
+        "library irukka",
+        "wifi irukka"
+      ],
+      "responses": [
+        "Our college provides modern labs, library, WiFi, sports, hostel, and transport facilities.",
+        "Namma college la modern labs, library, WiFi, sports, hostel, transport ellam irukku."
+      ]
+    },
+
+    {
+      "tag": "transport",
+      "patterns": [
+        "college bus",
+        "transport facility",
+        "bus route",
+        "college bus available",
+        "bus facility irukka",
+        "bus enga enga pogum",
+        "bus timing enna"
+      ],
+      "responses": [
+        "Yes, college bus facilities are available covering major routes.",
+        "Major areas cover panna college bus facility irukku."
+      ]
+    },
+
+    {
+      "tag": "placements",
+      "patterns": [
+        "placement details",
+        "campus placement",
+        "companies visiting",
+        "job opportunities",
+        "placement irukka",
+        "company varuma",
+        "job kedaikuma",
+        "highest package evlo"
+      ],
+      "responses": [
+        "Yes, we have a strong placement cell with top companies visiting every year.",
+        "Strong placement cell irukku, yearly top companies campus ku varanga."
+      ]
+    },
+
+    {
+      "tag": "eligibility",
+      "patterns": [
+        "eligibility criteria",
+        "who can apply",
+        "cutoff marks",
+        "minimum marks required",
+        "yar apply panna mudiyum",
+        "cutoff evlo",
+        "minimum mark enna venum",
+        "12th mark evlo venum"
+      ],
+      "responses": [
+        "Students who completed 12th with required cutoff marks can apply based on the course.",
+        "12th mudichitu required cutoff marks irundha course ku apply pannalam."
+      ]
+    },
+
+    {
+      "tag": "timing",
+      "patterns": [
+        "college timing",
+        "working hours",
+        "college starts at what time",
+        "college eppo start aagum",
+        "college mudiyum neram",
+        "college time enna"
+      ],
+      "responses": [
+        "College working hours are usually from 9:00 AM to 4:00 PM.",
+        "College usually morning 9 mani la start aagi evening 4 mani ku mudiyum."
+      ]
+    },
+
+    {
+      "tag": "contact",
+      "patterns": [
+        "contact number",
+        "phone number",
+        "college contact details",
+        "office number enna",
+        "college phone number kudunga",
+        "principal number enna"
+      ],
+      "responses": [
+        "You can contact the college office at 9876543210 or visit the official website.",
+        "College office ah 9876543210 number la contact pannalam."
+      ]
+    },
+
+    {
+      "tag": "goodbye",
+      "patterns": [
+        "bye", "goodbye", "see you", "thanks", "nandri", "seri bye", "thank you"
+      ],
+      "responses": [
+        "Thank you for visiting! Have a great day!",
+        "Nandri! Ungalukku nalla naal aagattum!"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>College Enquiry Chatbot</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #0f0f0f, #2b0a3d);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.chat-container {
+    width: 400px;
+    height: 620px;
+    background: #1a1a1a;
+    border-radius: 15px;
+    box-shadow: 0 10px 40px rgba(128, 0, 128, 0.4);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid #6a0dad;
+}
+
+.chat-header {
+    background: linear-gradient(90deg, #6a0dad, #9b30ff);
+    color: white;
+    padding: 15px;
+    text-align: center;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.chat-box {
+    flex: 1;
+    padding: 15px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    background: #121212;
+}
+
+.message {
+    padding: 10px 14px;
+    border-radius: 20px;
+    max-width: 75%;
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+.user {
+    background: linear-gradient(90deg, #6a0dad, #9b30ff);
+    color: white;
+    align-self: flex-end;
+    border-bottom-right-radius: 5px;
+}
+
+.bot {
+    background: #2c2c2c;
+    color: #eee;
+    align-self: flex-start;
+    border-bottom-left-radius: 5px;
+}
+
+.typing {
+    font-style: italic;
+    font-size: 12px;
+    color: #aaa;
+}
+
+.chat-input {
+    display: flex;
+    border-top: 1px solid #333;
+    background: #1a1a1a;
+}
+
+.chat-input input {
+    flex: 1;
+    padding: 12px;
+    border: none;
+    outline: none;
+    background: #1a1a1a;
+    color: white;
+}
+
+.chat-input button {
+    background: linear-gradient(90deg, #6a0dad, #9b30ff);
+    border: none;
+    color: white;
+    padding: 12px 18px;
+    cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<div class="chat-container">
+    <div class="chat-header">🎓 College Enquiry Bot</div>
+    <div class="chat-box" id="chatBox">
+        <div class="message bot">Hi! வணக்கம்! Ask me about admissions, fees, hostel, courses.</div>
+    </div>
+
+    <div class="chat-input">
+        <input type="text" id="userInput" placeholder="Type in English or Tamil...">
+        <button onclick="sendMessage()">Send</button>
+    </div>
+</div>
+
+<script>
+function addMessage(text, sender) {
+    const chatBox = document.getElementById("chatBox");
+    const msg = document.createElement("div");
+    msg.classList.add("message", sender);
+    msg.innerText = text;
+    chatBox.appendChild(msg);
+    chatBox.scrollTop = chatBox.scrollHeight;
+}
+
+function showTyping() {
+    const chatBox = document.getElementById("chatBox");
+    const typing = document.createElement("div");
+    typing.classList.add("typing");
+    typing.id = "typing";
+    typing.innerText = "Bot is typing...";
+    chatBox.appendChild(typing);
+}
+
+function removeTyping() {
+    const typing = document.getElementById("typing");
+    if (typing) typing.remove();
+}
+
+function sendMessage() {
+    const input = document.getElementById("userInput");
+    const text = input.value.trim();
+    if (!text) return;
+
+    addMessage(text, "user");
+    input.value = "";
+    showTyping();
+
+    fetch("/get", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({message: text})
+    })
+    .then(res => res.json())
+    .then(data => {
+        removeTyping();
+        addMessage(data.reply, "bot");
+    });
+}
+
+document.getElementById("userInput").addEventListener("keypress", function(e) {
+    if (e.key === "Enter") sendMessage();
+});
+</script>
+
+</body>
+</html>
